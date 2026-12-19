@@ -66,8 +66,12 @@ export function parseM3U(text: string): ParsedChannel[] {
     const displayName = (comma >= 0 ? line.slice(comma + 1) : '').trim();
     const name = displayName || attrs['tvg-name'] || id;
     const groupTitle = (attrs['group-title'] ?? '').trim();
+    const rawCategory = groupTitle.split(/[;,]/)[0]?.trim() ?? '';
+    // iptv-org labels uncategorised channels "Undefined"; show them as Other.
     const category =
-      groupTitle.split(/[;,]/)[0]?.trim() || 'General';
+      !rawCategory || rawCategory.toLowerCase() === 'undefined'
+        ? 'Other'
+        : rawCategory;
     const logo = attrs['tvg-logo']?.trim() || null;
     const language = attrs['tvg-language']?.trim() || null;
     const quality = attrs['tvg-quality']?.trim() || null;

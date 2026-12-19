@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-zinc-950 px-4 py-12 text-zinc-100">
+    <main className="px-1 py-12">
       <article className="mx-auto max-w-3xl space-y-6">
-        <h1 className="text-3xl font-bold tracking-tight">About Kage TV</h1>
+        <h1 className="mega text-[clamp(72px,8.2vw,126px)] text-[#f2ede3]">About Kage TV</h1>
 
         <p className="leading-relaxed text-zinc-300">
           Kage TV is a free directory and player for publicly available live
@@ -43,7 +43,7 @@ export default function AboutPage() {
           your region at any time. When a stream fails, the player tries
           other available sources for that channel where they exist. To
           report a dead channel or ask for a channel to be removed, see the{" "}
-          <a href="/contact" className="text-teal-400 underline hover:text-teal-300">
+          <a href="/contact" className="text-[#f2ede3] underline hover:text-white">
             Contact page
           </a>
           .

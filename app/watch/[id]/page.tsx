@@ -48,17 +48,17 @@ export default async function WatchPage({ params }: WatchPageProps) {
             <img
               src={channel.logo}
               alt={`${channel.name} logo`}
-              className="h-16 w-16 shrink-0 rounded-lg bg-white object-contain ring-1 ring-black/10"
+              className="h-16 w-16 shrink-0 bg-white object-contain"
             />
           ) : (
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-cyan-500/15 text-2xl font-bold text-cyan-600">
+            <span className="font-display flex h-16 w-16 shrink-0 items-center justify-center bg-[#e10600] text-3xl font-black text-[#fff4ec]">
               {channel.name.charAt(0)}
             </span>
           )}
           <div className="min-w-0">
             <h1 className="flex flex-wrap items-center gap-2 text-xl font-bold sm:text-2xl">
               {channel.name}
-              <span className="flex items-center gap-1.5 rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-bold tracking-wide text-white">
+              <span className="flex items-center gap-1.5 bg-[#e10600] px-2.5 py-0.5 text-xs font-bold tracking-wide text-[#fff4ec]">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-white" aria-hidden="true" />
                 LIVE
               </span>

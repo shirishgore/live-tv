@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <main className="min-h-screen bg-zinc-950 px-4 py-12 text-zinc-100">
       <article className="mx-auto max-w-3xl space-y-6">
         <h1 className="text-3xl font-bold tracking-tight">Privacy Policy</h1>
-        <p className="text-sm text-zinc-500">Last updated: 10 November 2026</p>
+        <p className="text-sm text-zinc-500">Last updated: 19 December 2026</p>
 
         <p className="leading-relaxed text-zinc-300">
           Kage TV is designed to work without knowing who you are. This page
@@ -40,6 +40,18 @@ export default function PrivacyPage() {
           Your country preference is stored in a cookie on your device so the
           site can show you relevant channels on your next visit. It is not
           sent anywhere else.
+        </p>
+
+        <h2 className="text-xl font-semibold">Analytics (Google Analytics 4)</h2>
+        <p className="leading-relaxed text-zinc-300">
+          This site uses Google Analytics 4 to count visits and see which
+          pages and channels people open. Google Analytics sets cookies and
+          receives your IP address, device and browser details, and the
+          pages you view, and processes that data under Google&apos;s
+          privacy policy. We use the totals to run the site; we do not use
+          analytics to identify you. You can block it with your
+          browser&apos;s tracking protection or Google&apos;s Analytics
+          opt-out add-on.
         </p>
 
         <h2 className="text-xl font-semibold">Advertising and cookies</h2>

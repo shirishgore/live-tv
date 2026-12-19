@@ -176,6 +176,9 @@ export default function BrowseClient({
       <p className="mt-4 text-sm text-zinc-400" role="status">
         {total} channel{total === 1 ? "" : "s"}
         {activeCategory ? ` in ${activeCategory}` : ""}
+        {effectiveCountry
+          ? ` from ${countries.find((c) => c.code.toUpperCase() === effectiveCountry.toUpperCase())?.name ?? effectiveCountry.toUpperCase()}`
+          : " from all countries"}
         {q ? ` matching “${q}”` : ""}
       </p>
 

@@ -14,35 +14,36 @@ export default function ContactPage() {
         <h1 className="text-3xl font-bold tracking-tight">Contact</h1>
 
         <p className="leading-relaxed text-zinc-300">
-          Kage TV has no support inbox and no contact form — reports are
-          handled through the site owner&apos;s GitHub project. Please
-          include the channel name and what happened (for example, the stream
-          does not load, or the wrong channel is listed).
+          Kage TV does not publish a support email address yet, so there is
+          no inbox to write to. Channel listings come from the public
+          iptv-org catalog, and reports about a listing go there — that is
+          where a fix actually lands. Include the channel name and what
+          happened (for example, the stream does not load, or the wrong
+          channel is listed).
         </p>
 
         <h2 className="text-xl font-semibold">Report a dead channel</h2>
         <p className="leading-relaxed text-zinc-300">
           If a channel will not play, first try another stream for the same
           channel — the player attempts alternate sources automatically. If
-          none of them work, report it on the site owner&apos;s GitHub
-          repository so the listing can be checked and updated.
+          none of them work, report it to iptv-org (link below) so the
+          listing can be checked and updated at the source.
         </p>
 
         <h2 className="text-xl font-semibold">Request a channel removal</h2>
         <p className="leading-relaxed text-zinc-300">
           Broadcasters and rights holders can ask for a channel to be
-          removed from the directory. Please raise the request on the site
-          owner&apos;s GitHub, stating the channel name and that you are
-          acting for the broadcaster or rights holder. We handle removal
-          requests as quickly as we can.
+          removed from the directory. Kage TV hosts no video and keeps no
+          copy of a stream — removing the channel from the iptv-org catalog
+          removes it here too. Raise the request with iptv-org (link
+          below), stating the channel name and that you are acting for the
+          broadcaster or rights holder.
         </p>
 
-        <h2 className="text-xl font-semibold">Problems with the channel listing itself</h2>
+        <h2 className="text-xl font-semibold">Report it to iptv-org</h2>
         <p className="leading-relaxed text-zinc-300">
-          Channel data comes from the public iptv-org catalog. If a channel
-          is miscategorised, duplicated, or its stream address is wrong at
-          the source, you can also report it directly to iptv-org on GitHub
-          at{" "}
+          Dead channels, wrong listings and removal requests all start
+          with the catalog this site reads from: iptv-org on GitHub at{" "}
           <a
             href="https://github.com/iptv-org/iptv"
             target="_blank"

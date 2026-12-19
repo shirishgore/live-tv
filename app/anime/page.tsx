@@ -5,13 +5,14 @@ import { getMeta, listChannels } from "@/lib/actions";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Anime — Kage TV",
-  description: "Watch anime channels live on Kage TV.",
+  title: "Anime & Animation — Kage TV",
+  description: "Watch anime and animation channels live on Kage TV.",
   alternates: { canonical: "/anime" },
 };
 
 const PAGE_SIZE = 20;
-const PRESET = "Anime";
+// The catalog has no "Anime" group; animation channels live under "Animation".
+const PRESET = "Animation";
 
 type SearchParams = {
   q?: string | string[];
@@ -40,7 +41,8 @@ export default async function AnimePage({
 
   return (
     <div>
-      <h1 className="mt-6 text-2xl font-bold">Anime</h1>
+      <h1 className="mt-6 text-2xl font-bold">Anime &amp; Animation</h1>
+      <p className="mt-1 text-sm text-zinc-400">Animation channels from the catalog, anime included.</p>
       <div className="mt-4">
         <AdSlot />
       </div>

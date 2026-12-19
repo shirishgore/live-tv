@@ -2,13 +2,7 @@
 
 import { useEffect, useState } from "react";
 import CountryPicker from "@/components/CountryPicker";
-import AdSlot from "@/components/AdSlot";
-import {
-  getMeta,
-  getUiPrefs,
-  refreshCatalog,
-  setUiPrefs,
-} from "@/lib/actions";
+import { getMeta, getUiPrefs, setUiPrefs } from "@/lib/actions";
 
 const ACCENTS = [
   { name: "Orange", value: "#ff7a1a" },
@@ -20,12 +14,6 @@ const ACCENTS = [
   { name: "Yellow", value: "#eab308" },
 ];
 
-function formatRefresh(value: string | null | undefined): string {
-  if (!value) return "Never";
-  const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? value : d.toLocaleString();
-}
-
 export default function SettingsPage() {
   const [accent, setAccent] = useState("#ff7a1a");
   const [heroAutoAdvance, setHeroAutoAdvance] = useState(true);
@@ -35,9 +23,6 @@ export default function SettingsPage() {
   const [countries, setCountries] = useState<
     { code: string; name: string; count: number }[]
   >([]);
-  const [totalChannels, setTotalChannels] = useState<number | null>(null);
-  const [lastRefresh, setLastRefresh] = useState<string | null>(null);
-  const [refreshing, setRefreshing] = useState(false);
   const [notice, setNotice] = useState("");
   const [loaded, setLoaded] = useState(false);
 
@@ -58,10 +43,6 @@ export default function SettingsPage() {
       setCountry(prefs?.country ?? null);
       setAutoDetected(Boolean(prefs?.autoDetected));
       setCountries(meta?.countries ?? []);
-      if (typeof meta?.totalChannels === "number") {
-        setTotalChannels(meta.totalChannels);
-      }
-      setLastRefresh(meta?.lastRefresh ?? null);
       setLoaded(true);
     });
     return () => {
@@ -94,21 +75,6 @@ export default function SettingsPage() {
       await setUiPrefs({ autoFailover: value });
     } catch {
       setNotice("Could not save that setting. Try again.");
-    }
-  }
-
-  async function onRefresh() {
-    setRefreshing(true);
-    setNotice("");
-    try {
-      const result = await refreshCatalog();
-      setTotalChannels(result.total);
-      setLastRefresh(new Date().toISOString());
-      setNotice("Catalog refreshed.");
-    } catch {
-      setNotice("Refresh failed. Try again.");
-    } finally {
-      setRefreshing(false);
     }
   }
 
@@ -195,33 +161,7 @@ export default function SettingsPage() {
         </div>
       </section>
 
-      <section aria-label="Catalog" className="mt-8">
-        <h2 className="text-lg font-bold">Channel catalog</h2>
-        <p className="mt-1 text-sm text-zinc-400">
-          {totalChannels !== null
-            ? `${totalChannels.toLocaleString()} channels`
-            : "Channel count unknown"}
-          {" • "}Last refresh: {formatRefresh(lastRefresh)}
-        </p>
-        <button
-          type="button"
-          onClick={onRefresh}
-          disabled={refreshing}
-          className="mt-3 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-black disabled:opacity-50 hover:brightness-110"
-        >
-          {refreshing ? "Refreshing…" : "Refresh catalog"}
-        </button>
-      </section>
 
-      <section aria-label="Ads" className="mt-8">
-        <h2 className="text-lg font-bold">Ads — Google AdSense</h2>
-        <p className="mt-1 text-sm text-zinc-400">
-          Account connected. Auto Ads on. Ads help keep Kage TV free.
-        </p>
-        <div className="mt-3">
-          <AdSlot />
-        </div>
-      </section>
     </div>
   );
 }

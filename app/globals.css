@@ -1,82 +1,77 @@
 @import "tailwindcss";
 
+/* Broadcast-guide redesign (2026-12-19): black/red programme guide.
+   Tokens mirror preview-redesign/livetv. */
 :root {
-  --accent: #ff7a1a;
+  --accent: #e10600;
+  --ink: #0a0a0b;
+  --coal: #131315;
+  --coal2: #1b1b1e;
+  --paper: #f2ede3;
+  --paper2: #e7dfcf;
+  --red: #e10600;
+  --red-dark: #8f0400;
+  --muted: #b8b2a6;
+  --line: #2e2e33;
+  --on-red: #fff4ec;
 }
 
 @theme inline {
   --color-accent: var(--accent);
-  --color-ink: #050505;
-  --color-panel: #0f0f0f;
-  --color-panel-2: #161616;
+  --color-ink: #0a0a0b;
+  --color-panel: #131315;
+  --color-panel-2: #1b1b1e;
   --color-line: rgba(255, 255, 255, 0.1);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-html {
-  color-scheme: dark;
-}
-
+html { color-scheme: dark; }
+html, body { overflow-x: clip; }
 body {
-  background: #050505;
-  color: #ffffff;
+  background: var(--ink);
+  color: var(--paper);
   font-family: var(--font-sans);
 }
+::selection { background: var(--red); color: var(--on-red); }
 
-::selection {
-  background: var(--accent);
-  color: #050505;
+.font-display {
+  font-family: "Arial Narrow", "Liberation Sans Narrow", Impact,
+    "Helvetica Neue", Arial, sans-serif;
+}
+.mega {
+  font-family: "Arial Narrow", "Liberation Sans Narrow", Impact,
+    "Helvetica Neue", Arial, sans-serif;
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  transform: scaleX(0.86);
+  transform-origin: left top;
+}
+.condensed {
+  font-family: "Arial Narrow", "Liberation Sans Narrow", Impact,
+    "Helvetica Neue", Arial, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  transform: scaleX(0.9);
+  transform-origin: left bottom;
 }
 
-/* Off-screen rows skip layout/paint until scrolled to — the homepage has
-   ~30 rows, so this is what makes scrolling smooth. The intrinsic-size
-   estimate keeps the scrollbar steady while rows are skipped. */
-.row-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 340px;
-}
+.row-section { content-visibility: auto; contain-intrinsic-size: auto 340px; }
 .row-scroll {
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
 }
-
-.row-scroll > * {
-  scroll-snap-align: start;
-}
-
-/* Hide scrollbars on rows, keep them scrollable */
-.no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Thin styled scrollbar elsewhere */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
-}
-
-*::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-*::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 999px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.row-scroll > * { scroll-snap-align: start; }
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+* { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.2) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 999px; }
+*::-webkit-scrollbar-track { background: transparent; }
+:focus-visible { outline: 3px solid #ffb3ab; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .row-scroll { scroll-behavior: auto; }
 }

@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -49,7 +50,7 @@ export const dynamic = "force-dynamic";
 export default async function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
-  let accent = "#ff7a1a";
+  let accent = "#e10600";
   let country: string | null = null;
   let autoDetected = false;
 
@@ -72,28 +73,44 @@ export default async function RootLayout({
         <AdSense />
         <Analytics />
       </head>
-      <body className="flex min-h-full flex-col bg-[#050505] text-white">
+      <body className="flex min-h-full flex-col bg-[#0a0a0b] text-[#f2ede3]">
+        <div className="bg-[#e10600] text-sm font-bold text-[#fff4ec]">
+          <div className="mx-auto flex w-full max-w-[1340px] flex-col gap-0.5 px-4 py-2 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <span>Free live TV channels from the public iptv-org catalog</span>
+            <span className="font-normal">No subscription. No sign-in. No app to install.</span>
+          </div>
+        </div>
         <Header country={country} autoDetected={autoDetected} />
-        <main className="mx-auto w-full max-w-7xl flex-1 px-3 pb-32 sm:px-6">
+        <main className="mx-auto w-full max-w-[1340px] flex-1 px-3 pb-32 sm:px-6">
           {children}
         </main>
-        <div className="mx-auto w-full max-w-7xl px-3 sm:px-6">
+        <div className="mx-auto w-full max-w-[1340px] px-3 sm:px-6">
           <AdSlot />
         </div>
-        <footer className="border-t border-white/10 px-3 py-8 sm:px-6">
-          <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 text-sm text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
-            <nav aria-label="Footer" className="flex gap-6">
-              <a href="/about" className="hover:text-white">
-                About
-              </a>
-              <a href="/privacy" className="hover:text-white">
-                Privacy
-              </a>
-              <a href="/contact" className="hover:text-white">
-                Contact
-              </a>
+        <footer className="border-t-[6px] border-[#e10600] px-3 pb-28 pt-11 sm:px-6">
+          <div className="mx-auto grid w-full max-w-[1340px] gap-10 md:grid-cols-[1.2fr_0.8fr]">
+            <div>
+              <p className="mega text-[clamp(56px,7vw,96px)]">
+                Kage <span className="text-[#e10600]">TV</span>
+              </p>
+              <p className="mt-4 max-w-[36em] text-sm text-[#b8b2a6]">
+                Public channels from iptv-org. Kage TV does not host, upload,
+                or store any video. Every stream plays directly from its
+                broadcaster&apos;s own servers.
+              </p>
+              <p className="mt-3 max-w-[36em] text-sm text-[#b8b2a6]">
+                Privacy in short: no accounts and no sign-in. This site uses
+                Google Analytics 4 to count visits and Google AdSense for
+                advertising. Full detail is on the Privacy page.
+              </p>
+            </div>
+            <nav aria-label="Footer" className="flex flex-col gap-2.5 font-bold">
+              <Link href="/" className="hover:underline">Home</Link>
+              <Link href="/genres" className="hover:underline">Genres</Link>
+              <Link href="/about" className="hover:underline">About</Link>
+              <Link href="/privacy" className="hover:underline">Privacy</Link>
+              <Link href="/contact" className="hover:underline">Contact</Link>
             </nav>
-            <p>Public channels from iptv-org.</p>
           </div>
         </footer>
         <BottomDock />

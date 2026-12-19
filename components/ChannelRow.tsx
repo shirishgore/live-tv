@@ -14,9 +14,7 @@ export default function ChannelRow({
   channels: Channel[];
 }) {
   const scroller = useRef<HTMLDivElement>(null);
-
   if (channels.length === 0) return null;
-
   const num = String(index + 1).padStart(2, "0");
 
   function scrollBy(dir: 1 | -1) {
@@ -26,18 +24,18 @@ export default function ChannelRow({
   }
 
   return (
-    <section aria-label={title} className="row-section mt-8">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="text-lg font-bold text-white">
-          <span className="mr-2 text-[var(--accent)]">[{num}]</span>
+    <section aria-label={title} className="row-section mt-12">
+      <div className="mb-4 flex items-baseline gap-4">
+        <span className="font-mono text-lg font-bold text-[#e10600]">{num}</span>
+        <h2 className="condensed text-4xl leading-none text-[#f2ede3] sm:text-5xl">
           {title}
         </h2>
-        <div className="flex gap-2">
+        <div className="ml-auto flex gap-2">
           <button
             type="button"
             onClick={() => scrollBy(-1)}
             aria-label={`Scroll ${title} left`}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-zinc-200 hover:border-[var(--accent)] hover:text-white"
+            className="flex h-9 w-9 items-center justify-center border border-[#2e2e33] text-[#f2ede3] hover:border-[#e10600]"
           >
             ‹
           </button>
@@ -45,7 +43,7 @@ export default function ChannelRow({
             type="button"
             onClick={() => scrollBy(1)}
             aria-label={`Scroll ${title} right`}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-zinc-200 hover:border-[var(--accent)] hover:text-white"
+            className="flex h-9 w-9 items-center justify-center border border-[#2e2e33] text-[#f2ede3] hover:border-[#e10600]"
           >
             ›
           </button>
@@ -53,14 +51,11 @@ export default function ChannelRow({
       </div>
       <div
         ref={scroller}
-        className="row-scroll no-scrollbar -mx-3 flex gap-3 overflow-x-auto px-3 pb-1 sm:-mx-6 sm:px-6"
+        className="row-scroll no-scrollbar -mx-3 flex gap-3.5 overflow-x-auto px-3 pb-1 sm:-mx-6 sm:px-6"
       >
-        {channels.map((channel) => (
-          <div
-            key={channel.id}
-            className="w-[140px] shrink-0 sm:w-[160px]"
-          >
-            <ChannelCard channel={channel} related={channels} />
+        {channels.map((channel, i) => (
+          <div key={channel.id} className="w-[170px] shrink-0 sm:w-[200px]">
+            <ChannelCard channel={channel} related={channels} index={i} />
           </div>
         ))}
       </div>

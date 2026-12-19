@@ -41,6 +41,13 @@ const DEFAULT_PREFS = { accent: '#ff7a1a', heroAutoAdvance: true, autoFailover: 
 
 type ChannelRow = typeof channels.$inferSelect;
 
+/** iptv-org's "Undefined" group (and blanks) read as "Other" everywhere,
+ *  including rows stored before the catalog parser learned this. */
+function normalizeCategory(name: string | null | undefined): string {
+  const n = (name ?? '').trim();
+  return !n || n.toLowerCase() === 'undefined' ? 'Other' : n;
+}
+
 function toChannel(row: ChannelRow, streamCount: number): Channel {
   return {
     id: row.id,
@@ -48,8 +55,8 @@ function toChannel(row: ChannelRow, streamCount: number): Channel {
     logo: row.logo,
     country: row.country,
     countryName: countryName(row.country),
-    category: row.category,
-    categories: [row.category],
+    category: normalizeCategory(row.category),
+    categories: [normalizeCategory(row.category)],
     language: row.language,
     quality: row.quality,
     streamCount,
@@ -212,8 +219,8 @@ async function getHomeShared(
   ]);
 
   // One row per category: main categories first, then the rest alphabetically.
-  const orderedCats = catRows
-    .map((r) => r.category)
+  // Stored "Undefined" rows merge into the "Other" row.
+  const orderedCats = [...new Set(catRows.map((r) => normalizeCategory(r.category)))]
     .sort((a, b) => {
       const ai = MAIN_CATEGORIES.indexOf(a);
       const bi = MAIN_CATEGORIES.indexOf(b);
@@ -228,9 +235,13 @@ async function getHomeShared(
         .select()
         .from(channels)
         .where(
-          cc
-            ? and(cc, eq(channels.category, category))
-            : eq(channels.category, category),
+          category === 'Other'
+            ? cc
+              ? and(cc, inArray(channels.category, ['Other', 'Undefined', 'undefined', '']))
+              : inArray(channels.category, ['Other', 'Undefined', 'undefined', ''])
+            : cc
+              ? and(cc, eq(channels.category, category))
+              : eq(channels.category, category),
         )
         .orderBy(asc(channels.name))
         .limit(20),
@@ -362,7 +373,13 @@ export async function listChannels(args?: {
     );
   }
   const category = args?.category?.trim();
-  if (category) conditions.push(eq(channels.category, category));
+  if (category) {
+    conditions.push(
+      normalizeCategory(category) === 'Other'
+        ? inArray(channels.category, ['Other', 'Undefined', 'undefined', ''])
+        : eq(channels.category, category),
+    );
+  }
 
   const where = conditions.length > 0 ? and(...conditions) : undefined;
 
@@ -713,7 +730,16 @@ export async function getMeta(): Promise<{
       name: countryName(r.code),
       count: r.n,
     })),
-    categories: categoryRows.map((r) => ({ name: r.name, count: r.n })),
+    categories: Object.values(
+      categoryRows.reduce<Record<string, { name: string; count: number }>>(
+        (acc, r) => {
+          const name = normalizeCategory(r.name);
+          acc[name] = { name, count: (acc[name]?.count ?? 0) + r.n };
+          return acc;
+        },
+        {},
+      ),
+    ).sort((a, b) => b.count - a.count),
     totalChannels,
     lastRefresh: metaRows[0]?.value ?? null,
     country: pref.country,

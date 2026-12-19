@@ -11,20 +11,21 @@ export function channelInitials(name: string): string {
   return (first + second).toUpperCase();
 }
 
+/** Genre poster tile: guide number, logo, condensed channel name. */
 export default function ChannelCard({
   channel,
   related,
   progress,
+  index = 0,
 }: {
   channel: Channel;
   related?: Channel[];
   progress?: number;
+  index?: number;
 }) {
   const [open, setOpen] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
-
   const category = channel.categories?.[0];
-  const quality = channel.quality;
   const logo = channel.logo;
 
   return (
@@ -34,9 +35,23 @@ export default function ChannelCard({
           type="button"
           onClick={() => setOpen(true)}
           aria-label={`More about ${channel.name}`}
-          className="block w-full text-left"
+          className="flex aspect-[3/4] w-full flex-col justify-between border border-[#2e2e33] bg-[#131315] p-4 text-left transition hover:-translate-y-1 hover:border-[#e10600]"
         >
-          <span className="relative block aspect-[2/3] w-full overflow-hidden rounded-xl border border-white/10 bg-[#161616]">
+          <span className="flex items-start justify-between gap-2">
+            <span
+              className={`font-display text-5xl font-black leading-[0.85] ${
+                index === 0 ? "text-[#e10600]" : "text-[#8e887c]"
+              }`}
+            >
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            {channel.quality && (
+              <span className="bg-black/80 px-1.5 py-0.5 text-[11px] font-semibold text-white">
+                {channel.quality}
+              </span>
+            )}
+          </span>
+          <span className="flex min-h-16 items-center justify-center py-2">
             {logo && !imgFailed ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -45,52 +60,36 @@ export default function ChannelCard({
                 loading="lazy"
                 decoding="async"
                 onError={() => setImgFailed(true)}
-                className="h-full w-full object-contain p-4"
+                className="max-h-20 max-w-full object-contain"
               />
             ) : (
-              <span className="flex h-full w-full items-center justify-center bg-[#1c1c1c] text-3xl font-bold text-zinc-400">
+              <span className="font-display text-4xl font-black text-[#8e887c]">
                 {channelInitials(channel.name)}
               </span>
             )}
-            {quality && (
-              <span className="absolute right-2 top-2 rounded-md bg-black/80 px-1.5 py-0.5 text-[11px] font-semibold text-white">
-                {quality}
-              </span>
-            )}
+          </span>
+          <span>
+            <span className="condensed block text-2xl leading-[1.02] text-[#f2ede3]">
+              {channel.name}
+            </span>
+            <span className="mt-1.5 block text-[13px] text-[#b8b2a6]">
+              {[category, channel.countryName || channel.country]
+                .filter(Boolean)
+                .join(", ")}
+            </span>
             {typeof progress === "number" && (
-              <span className="absolute inset-x-0 bottom-0 h-1 bg-white/20">
+              <span className="mt-2 block h-1 bg-white/20">
                 <span
-                  className="block h-full bg-[var(--accent)]"
-                  style={{
-                    width: `${Math.min(100, Math.max(0, progress * 100))}%`,
-                  }}
+                  className="block h-full bg-[#e10600]"
+                  style={{ width: `${Math.min(100, Math.max(0, progress * 100))}%` }}
                 />
-              </span>
-            )}
-          </span>
-          <span className="mt-2 block truncate text-sm font-medium text-white">
-            {channel.name}
-          </span>
-          <span className="mt-1 flex flex-wrap items-center gap-1.5">
-            {channel.country && (
-              <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[11px] text-zinc-300">
-                {channel.country}
-              </span>
-            )}
-            {category && (
-              <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[11px] text-zinc-300">
-                {category}
               </span>
             )}
           </span>
         </button>
       </article>
       {open && (
-        <DetailModal
-          channel={channel}
-          related={related}
-          onClose={() => setOpen(false)}
-        />
+        <DetailModal channel={channel} related={related} onClose={() => setOpen(false)} />
       )}
     </>
   );
